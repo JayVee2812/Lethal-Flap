@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://ddy4gpj3u7tvf"]
+
+[ext_resource type="Script" path="res://node_2d.gd" id="1_dwt26"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p6ao4"]
+radius = 90.7965
+
+[node name="Node2D" type="Area2D"]
+collision_layer = 19
+collision_mask = 19
+script = ExtResource("1_dwt26")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_p6ao4")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

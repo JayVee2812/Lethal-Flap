@@ -1,0 +1,4 @@
+[gd_scene format=3 uid="uid://cs7nsfiqogrca"]
+
+[node name="RareSpawner" type="Node2D"]
+position = Vector2(0, -1)
