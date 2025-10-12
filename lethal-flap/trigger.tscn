@@ -13,4 +13,5 @@ rotation = -1.5708
 shape = SubResource("WorldBoundaryShape2D_ec7f2")
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]

@@ -1,7 +1,8 @@
-[gd_scene load_steps=9 format=3 uid="uid://cb7ndwxhwc50e"]
+[gd_scene load_steps=12 format=3 uid="uid://cb7ndwxhwc50e"]
 
 [ext_resource type="Script" path="res://barrier.gd" id="1_c41n6"]
 [ext_resource type="Texture2D" uid="uid://5h3v8885114r" path="res://Sprites/NEW/Particals/red glow.png" id="2_ke61w"]
+[ext_resource type="Script" path="res://line_2d.gd" id="2_m4ger"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_dflj8"]
 
@@ -18,16 +19,26 @@ point_count = 3
 [sub_resource type="CurveTexture" id="CurveTexture_8alsu"]
 curve = SubResource("Curve_tnnsr")
 
+[sub_resource type="Curve" id="Curve_42d5k"]
+max_value = 0.5
+bake_resolution = 93
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 0.126374), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_fx414"]
+curve = SubResource("Curve_42d5k")
+
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_243y3"]
 particle_flag_disable_z = true
 emission_shape = 3
 emission_box_extents = Vector3(1237.5, 1, 1)
 spread = 136.011
-initial_velocity_min = 26.88
-initial_velocity_max = 26.88
-gravity = Vector3(0, 0, 0)
-scale_min = 0.1
-scale_max = 0.3
+initial_velocity_min = 32.26
+initial_velocity_max = 32.26
+velocity_limit_curve = SubResource("CurveTexture_fx414")
+gravity = Vector3(500, 0, 0)
+scale_min = 0.05
+scale_max = 0.1
 scale_curve = SubResource("CurveTexture_8alsu")
 color_ramp = SubResource("GradientTexture1D_35eye")
 hue_variation_min = -0.05
@@ -44,10 +55,13 @@ shape = SubResource("WorldBoundaryShape2D_dflj8")
 
 [node name="Line2D" type="Line2D" parent="."]
 points = PackedVector2Array(0, 0, 2475, 0)
-default_color = Color(1, 0.28, 0.28, 1)
+width = 0.0
+default_color = Color(1, 0.25, 0.25, 0.435294)
+script = ExtResource("2_m4ger")
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="."]
 position = Vector2(1237.5, 0)
+amount = 12
 process_material = SubResource("ParticleProcessMaterial_243y3")
 texture = ExtResource("2_ke61w")
 lifetime = 0.3

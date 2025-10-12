@@ -16,9 +16,8 @@ func _on_area_entered(area: Area2D) -> void:
 		area.queue_free()
 
 func update_level():
-	if Global.scrap >= Global.quota:
+	if Global.quota_reached == true:
 		position.x = Global.wall_startpoint
-		Global.scrap = 0
-		Global.quota = Global.quota * 1.5
+		Global.quota_reached = false
 		#Global.wall_speed = Global.wall_speed * 2
 		#Global.wall_move = Global.wall_move * 1.5

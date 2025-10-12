@@ -9,6 +9,7 @@ radius = 48.2597
 [node name="Asteroid" type="Area2D" groups=["Object", "Spawner2"]]
 modulate = Color(0.572988, 0.572988, 0.572988, 1)
 top_level = true
+scale = Vector2(1.5, 1.5)
 collision_layer = 2
 script = ExtResource("1_nm0cf")
 
