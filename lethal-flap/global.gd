@@ -4,6 +4,7 @@ var speed = -5
 
 var scrap: int = 0
 var add_scrap: bool = false
+var rand_val
 
 var wall_startpoint = -1390
 

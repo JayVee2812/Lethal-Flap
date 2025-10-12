@@ -1,18 +1,19 @@
 [gd_scene load_steps=4 format=3 uid="uid://c32jyt60uw4l0"]
 
-[ext_resource type="Script" path="res://character_body_2d.gd" id="1_aa3vu"]
+[ext_resource type="Script" path="res://player.gd" id="1_8yrjn"]
 [ext_resource type="Texture2D" uid="uid://cm6onkmoewwo6" path="res://Sprites/NEW/Player/lethal flap.png" id="2_vm4j5"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_611wr"]
-radius = 75.1332
+radius = 112.112
 
-[node name="Player" type="CharacterBody2D" groups=["Player"]]
-collision_layer = 16
-script = ExtResource("1_aa3vu")
+[node name="player" type="RigidBody2D" groups=["Player"]]
+mass = 1.2
+script = ExtResource("1_8yrjn")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-scale = Vector2(0.75, 0.75)
+scale = Vector2(0.3, 0.3)
 texture = ExtResource("2_vm4j5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(0.3, 0.3)
 shape = SubResource("CircleShape2D_611wr")

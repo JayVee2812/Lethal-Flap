@@ -1,12 +1,14 @@
 [gd_scene load_steps=4 format=3 uid="uid://cjujtpoq8xhxp"]
 
 [ext_resource type="Script" path="res://wall_of_enemy.gd" id="1_qmjic"]
-[ext_resource type="Texture2D" uid="uid://cv6ei1hqk5fqi" path="res://Sprites/OLD/wall of Death.png" id="1_xurfj"]
+[ext_resource type="Texture2D" uid="uid://bojvkyp3a4xt1" path="res://Sprites/OLD/wall of Death.png" id="1_xurfj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fnk7n"]
 size = Vector2(1279, 62.0001)
 
 [node name="Wall of enemy" type="Area2D"]
+modulate = Color(0.1, 0.000999999, 0.0802, 1)
+position = Vector2(0, -12)
 collision_mask = 51
 script = ExtResource("1_qmjic")
 

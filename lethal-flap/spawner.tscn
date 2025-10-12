@@ -1,21 +1,47 @@
-[gd_scene load_steps=4 format=3 uid="uid://bvok4ojt7unq6"]
+[gd_scene load_steps=3 format=3 uid="uid://bvok4ojt7unq6"]
 
 [ext_resource type="Script" path="res://spawner.gd" id="1_lxfkc"]
 [ext_resource type="Texture2D" uid="uid://ch11qrgesch7i" path="res://icon.svg" id="2_se7gr"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_0bdce"]
-
-[node name="Spawner" type="CharacterBody2D"]
-collision_layer = 8
+[node name="Spawner" type="Node2D"]
 script = ExtResource("1_lxfkc")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource("RectangleShape2D_0bdce")
 
 [node name="Marker2D" type="Marker2D" parent="."]
 position = Vector2(-29, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="Marker2D"]
+position = Vector2(-3.5, -3.5)
+scale = Vector2(0.195313, 0.164063)
+texture = ExtResource("2_se7gr")
+
+[node name="Marker2D2" type="Marker2D" parent="."]
+position = Vector2(-29, 200)
+
+[node name="Sprite2D" type="Sprite2D" parent="Marker2D2"]
+position = Vector2(-3.5, -3.5)
+scale = Vector2(0.195313, 0.164063)
+texture = ExtResource("2_se7gr")
+
+[node name="Marker2D3" type="Marker2D" parent="."]
+position = Vector2(-29, 400)
+
+[node name="Sprite2D" type="Sprite2D" parent="Marker2D3"]
+position = Vector2(-3.5, -3.5)
+scale = Vector2(0.195313, 0.164063)
+texture = ExtResource("2_se7gr")
+
+[node name="Marker2D4" type="Marker2D" parent="."]
+position = Vector2(-29, 600)
+
+[node name="Sprite2D" type="Sprite2D" parent="Marker2D4"]
+position = Vector2(-3.5, -3.5)
+scale = Vector2(0.195313, 0.164063)
+texture = ExtResource("2_se7gr")
+
+[node name="Marker2D5" type="Marker2D" parent="."]
+position = Vector2(-29, 800)
+
+[node name="Sprite2D" type="Sprite2D" parent="Marker2D5"]
 position = Vector2(-3.5, -3.5)
 scale = Vector2(0.195313, 0.164063)
 texture = ExtResource("2_se7gr")
