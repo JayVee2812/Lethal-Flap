@@ -1,0 +1,120 @@
+[gd_scene load_steps=20 format=3 uid="uid://k4a7bsf8okct"]
+
+[ext_resource type="Texture2D" uid="uid://c3tq3ilbaenc2" path="res://Sprites/NEW/Background/back.png" id="1_76yy0"]
+[ext_resource type="PackedScene" uid="uid://c32jyt60uw4l0" path="res://Player.tscn" id="1_br1ha"]
+[ext_resource type="Script" path="res://game.gd" id="1_olqi3"]
+[ext_resource type="PackedScene" uid="uid://cjujtpoq8xhxp" path="res://wall_of_enemy.tscn" id="2_koba2"]
+[ext_resource type="PackedScene" uid="uid://cb7ndwxhwc50e" path="res://barrier.tscn" id="3_g60bd"]
+[ext_resource type="Script" path="res://label_2.gd" id="4_vq7wi"]
+[ext_resource type="Script" path="res://label.gd" id="5_f5vbn"]
+[ext_resource type="PackedScene" uid="uid://bvok4ojt7unq6" path="res://spawner.tscn" id="5_fmx4o"]
+[ext_resource type="FontFile" uid="uid://d2heb25owwhxe" path="res://Fonts/BitcountPropSingleInk-VariableFont_CRSV,ELSH,ELXP,SZP1,SZP2,XPN1,XPN2,YPN1,YPN2,slnt,wght.ttf" id="5_vmtnq"]
+[ext_resource type="Script" path="res://bank.gd" id="8_uu33x"]
+[ext_resource type="Script" path="res://pause.gd" id="9_lk8a1"]
+[ext_resource type="PackedScene" uid="uid://o1jhek17lgvv" path="res://trigger.tscn" id="10_2pjma"]
+[ext_resource type="Script" path="res://reached_goal.gd" id="11_su5lk"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_tcgoy"]
+blend_mode = 3
+
+[sub_resource type="LabelSettings" id="LabelSettings_bq5bn"]
+font = ExtResource("5_vmtnq")
+font_size = 50
+
+[sub_resource type="LabelSettings" id="LabelSettings_3vcj2"]
+font = ExtResource("5_vmtnq")
+font_size = 50
+
+[sub_resource type="LabelSettings" id="LabelSettings_7twy6"]
+font = ExtResource("5_vmtnq")
+font_size = 50
+
+[sub_resource type="LabelSettings" id="LabelSettings_xmsva"]
+font = ExtResource("5_vmtnq")
+font_size = 50
+
+[sub_resource type="LabelSettings" id="LabelSettings_njvp0"]
+font = ExtResource("5_vmtnq")
+font_size = 50
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_olqi3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+material = SubResource("CanvasItemMaterial_tcgoy")
+position = Vector2(581, 446)
+scale = Vector2(9.08823, 9.57187)
+texture = ExtResource("1_76yy0")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(575, 323)
+
+[node name="CharacterBody2D" parent="." instance=ExtResource("1_br1ha")]
+position = Vector2(-8, 214)
+
+[node name="Barrier Upper" parent="." instance=ExtResource("3_g60bd")]
+position = Vector2(1817, -128)
+rotation = 3.14159
+
+[node name="Barrier Lower" parent="." instance=ExtResource("3_g60bd")]
+position = Vector2(-655, 861)
+
+[node name="Scraps" type="Label" parent="."]
+z_index = 2
+offset_left = 712.0
+offset_top = -209.0
+offset_right = 772.0
+offset_bottom = -186.0
+text = "Scraps: "
+label_settings = SubResource("LabelSettings_bq5bn")
+script = ExtResource("5_f5vbn")
+
+[node name="Quota" type="Label" parent="."]
+z_index = 2
+offset_left = 1112.0
+offset_top = -209.0
+offset_right = 1172.0
+offset_bottom = -186.0
+text = "Quota: "
+label_settings = SubResource("LabelSettings_3vcj2")
+script = ExtResource("4_vq7wi")
+
+[node name="Bank" type="Label" parent="."]
+offset_left = 312.0
+offset_top = -209.0
+offset_right = 372.0
+offset_bottom = -186.0
+text = "Bank:"
+label_settings = SubResource("LabelSettings_7twy6")
+script = ExtResource("8_uu33x")
+
+[node name="Spawner" parent="." instance=ExtResource("5_fmx4o")]
+position = Vector2(1888, -39)
+
+[node name="Wall of enemy" parent="." instance=ExtResource("2_koba2")]
+position = Vector2(-1390, 395)
+
+[node name="Pause" type="Node2D" parent="."]
+process_mode = 2
+script = ExtResource("9_lk8a1")
+
+[node name="Label" type="Label" parent="Pause"]
+offset_left = 543.0
+offset_top = 285.0
+offset_right = 756.0
+offset_bottom = 308.0
+text = "PRESS SPACE BAR TO START OR
+ESCAPE TO EXIT"
+label_settings = SubResource("LabelSettings_xmsva")
+
+[node name="Trigger" parent="." instance=ExtResource("10_2pjma")]
+position = Vector2(-387, 361)
+
+[node name="Goal" type="Label" parent="."]
+z_index = 2
+offset_left = -248.0
+offset_top = -209.0
+offset_right = -188.0
+offset_bottom = -186.0
+label_settings = SubResource("LabelSettings_njvp0")
+script = ExtResource("11_su5lk")
