@@ -5,8 +5,7 @@ const scrap = preload("res://scrap.tscn")
 const asteroid = preload("res://asteroid.tscn")
 const goal = preload("res://goal.tscn")
 var pos
-var spawn_rate
-var timer = 1.5
+
 var sr_min = 0
 var sr_max = 10
 var rt_min = 0.5
@@ -20,11 +19,12 @@ var counter = 0
 
 var wave_val
 var quota_wave_max = 17
+var chance
 
 
 func _ready() -> void:
 	spawner_pos = [$Marker2D.global_position, $Marker2D2.global_position, $Marker2D3.global_position, $Marker2D4.global_position, $Marker2D5.global_position]
-	$Timer.start(timer)
+	$Timer.start(Global.spawn_rate)
 #	velocity = vert_speed
 
 
@@ -33,12 +33,9 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_timer_timeout() -> void:
-	#spawn_rate = randi_range(sr_min,sr_max)
-	#spawn_rate = randi_range(sr_min,sr_max)
-	
 	rand_skip = randi_range(0 , 4)
 	spawn_object()
-	$Timer.start(timer)
+	$Timer.start(Global.spawn_rate)
 
 
 
@@ -67,7 +64,7 @@ func spawn_object():
 
 
 func asign_scrap_value():
-	Global.rand_scrap = randi_range(0,7)
+	scrap_probaility()
 	wave_val = Global.quota / Global.waves 
 	if Global.rand_scrap == 0 :
 		Global.rand_val = 0
@@ -78,13 +75,21 @@ func asign_scrap_value():
 	elif Global.rand_scrap == 3:
 		Global.rand_val = 1
 	elif Global.rand_scrap == 4:
-		Global.rand_val = 2 
+		Global.rand_val = 3 
 	elif Global.rand_scrap == 5:
-		Global.rand_val = 2
-	elif Global.rand_scrap == 6:
-		Global.rand_val = 2
-	elif Global.rand_scrap == 7:
 		Global.rand_val = 3
+	elif Global.rand_scrap == 6:
+		Global.rand_val = 7
+	elif Global.rand_scrap == 7:
+		Global.rand_val = 10
 
-
-	
+func scrap_probaility():
+	chance = randi_range(1,10)
+	if chance <= Global.rare_item:
+		chance = randi_range(1,10)
+		if chance <= Global.rare_item :
+			Global.rand_scrap = randi_range(6,7)
+		else:
+			Global.rand_scrap = randi_range(3,5)
+	else:
+		Global.rand_scrap = randi_range(0,2)

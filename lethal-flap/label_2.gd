@@ -2,7 +2,7 @@ extends Label
 
 
 func _physics_process(delta: float) -> void:
-	text = "Quota: " + str(Global.quota)
+	text = "Quota: " + str(Global.scrap) + " / " + str(Global.quota)
 
 func set_quota():
 	if Global.quota == Global.scrap:

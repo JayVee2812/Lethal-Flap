@@ -1,19 +1,110 @@
-[gd_scene load_steps=4 format=3 uid="uid://c32jyt60uw4l0"]
+[gd_scene load_steps=15 format=3 uid="uid://c32jyt60uw4l0"]
 
 [ext_resource type="Script" path="res://player.gd" id="1_8yrjn"]
-[ext_resource type="Texture2D" uid="uid://cm6onkmoewwo6" path="res://Sprites/NEW/Player/lethal flap.png" id="2_vm4j5"]
+[ext_resource type="Texture2D" uid="uid://bfjoulcf5ejs6" path="res://Sprites/NEW/Player/Spaceship.png" id="2_d4uh5"]
+[ext_resource type="Shader" uid="uid://cgn2thuobvrbw" path="res://Player.tres" id="2_otwpn"]
+[ext_resource type="Texture2D" uid="uid://5h3v8885114r" path="res://Sprites/NEW/Particals/red glow.png" id="3_pc6vk"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_611wr"]
-radius = 112.112
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xg8yj"]
+shader = ExtResource("2_otwpn")
+shader_parameter/enabled = false
+shader_parameter/hit_color = Color(1, 1, 1, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gbu0x"]
+size = Vector2(200, 116.667)
+
+[sub_resource type="Gradient" id="Gradient_cl8ag"]
+colors = PackedColorArray(0.79, 0.2686, 0.2686, 1, 1, 1, 1, 0.431373)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_lbeyh"]
+gradient = SubResource("Gradient_cl8ag")
+
+[sub_resource type="Curve" id="Curve_8lb4i"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.43956), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_aur2u"]
+curve = SubResource("Curve_8lb4i")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_wernb"]
+particle_flag_disable_z = true
+spread = 0.0
+gravity = Vector3(-250, 0, 0)
+scale_min = 0.05
+scale_max = 0.1
+scale_curve = SubResource("CurveTexture_aur2u")
+color_ramp = SubResource("GradientTexture1D_lbeyh")
+
+[sub_resource type="Animation" id="Animation_vj4mu"]
+resource_name = "Hit"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:material:shader_parameter/enabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_at82l"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:material:shader_parameter/enabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_f416f"]
+_data = {
+"Hit": SubResource("Animation_vj4mu"),
+"RESET": SubResource("Animation_at82l")
+}
 
 [node name="player" type="RigidBody2D" groups=["Player"]]
+collision_mask = 16
 mass = 1.2
 script = ExtResource("1_8yrjn")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-scale = Vector2(0.3, 0.3)
-texture = ExtResource("2_vm4j5")
+material = SubResource("ShaderMaterial_xg8yj")
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("2_d4uh5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, -1.5)
 scale = Vector2(0.3, 0.3)
-shape = SubResource("CircleShape2D_611wr")
+shape = SubResource("RectangleShape2D_gbu0x")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+position = Vector2(-38, 3)
+amount = 12
+process_material = SubResource("ParticleProcessMaterial_wernb")
+texture = ExtResource("3_pc6vk")
+
+[node name="HitAnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_f416f")
+}
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_mask = 18
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(1, -1.5)
+scale = Vector2(0.3, 0.3)
+shape = SubResource("RectangleShape2D_gbu0x")
+
+[connection signal="area_entered" from="Hurtbox" to="." method="_on_hurtbox_area_entered"]
+[connection signal="body_entered" from="Hurtbox" to="." method="_on_hurtbox_body_entered"]

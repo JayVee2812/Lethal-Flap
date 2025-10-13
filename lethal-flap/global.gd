@@ -1,6 +1,12 @@
 extends Node
 
+
+var health = 100
+var min_hp = 0
+
 var speed = -7
+var lives = 3
+var level = 1
 
 var goal = false
 var quota_reached = false
@@ -12,11 +18,19 @@ var rand_val
 
 var wall_startpoint = -1390
 
+var game_over = false
+
+var spawn_rate = 2.5
+
+var took_dmg = false
+var asteriod_damage = 20
 
 var wall_move = 0.5
 var wall_speed = 5
 var isDead = false
 var died = false
+var w_move_hold = 0.5
+
 var wall_pos
 
 var base_quota = 130
@@ -28,9 +42,12 @@ var scraps = ["hammer", "wrench", "screw", "gear", "spring", "tire", "battery", 
 var rand_scrap 
 
 var bank = 0
+
+var b_hold
 var s_hold
 var q_hold
 var waves = 16
+var rare_item = 8
 
 var scrap_sprites = [
 preload("res://Sprites/NEW/Scraps/item54.png"), 
@@ -42,3 +59,7 @@ preload("res://Sprites/NEW/Scraps/item450.png"),
 preload("res://Sprites/NEW/Scraps/item451.png"),
 preload("res://Sprites/NEW/Scraps/item464.png")
 ]
+
+func _process(delta: float) -> void:
+	if lives < 0:
+		isDead = true
