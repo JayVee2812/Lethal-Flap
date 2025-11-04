@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://08nqbpjgkpfv"]
+
+[ext_resource type="Script" path="res://trigger_point.gd" id="1_s5kaj"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bqm25"]
+
+[node name="TriggerPoint" type="Area2D" groups=["trig"]]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("1_s5kaj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_bqm25")

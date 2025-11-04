@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://cjujtpoq8xhxp"]
+
+[ext_resource type="Script" path="res://wall_of_enemy.gd" id="1_qmjic"]
+[ext_resource type="Texture2D" uid="uid://cv6ei1hqk5fqi" path="res://wall of Death.png" id="1_xurfj"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_r7107"]
+
+[node name="Wall of enemy" type="Area2D"]
+script = ExtResource("1_qmjic")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5708
+shape = SubResource("WorldBoundaryShape2D_r7107")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 10)
+texture = ExtResource("1_xurfj")

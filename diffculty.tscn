@@ -1,0 +1,47 @@
+[gd_scene load_steps=6 format=3 uid="uid://bhjq1v17bgm8b"]
+
+[ext_resource type="Script" path="res://diffculty.gd" id="1_htei0"]
+[ext_resource type="FontFile" uid="uid://d2heb25owwhxe" path="res://Fonts/BitcountPropSingleInk-VariableFont_CRSV,ELSH,ELXP,SZP1,SZP2,XPN1,XPN2,YPN1,YPN2,slnt,wght.ttf" id="1_tujpc"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_rtmcj"]
+font = ExtResource("1_tujpc")
+font_size = 50
+
+[sub_resource type="LabelSettings" id="LabelSettings_kuokf"]
+font = ExtResource("1_tujpc")
+font_size = 50
+
+[sub_resource type="LabelSettings" id="LabelSettings_ibr70"]
+font = ExtResource("1_tujpc")
+font_size = 50
+
+[node name="Diffculty" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_htei0")
+
+[node name="Easy" type="Label" parent="."]
+layout_mode = 0
+offset_top = -2.0
+offset_right = 460.0
+offset_bottom = 58.0
+text = "EASY PRESS CTRL"
+label_settings = SubResource("LabelSettings_rtmcj")
+
+[node name="Normal" type="Label" parent="."]
+layout_mode = 0
+offset_top = 120.0
+offset_right = 695.0
+offset_bottom = 180.0
+text = "NORMAL PRESS SPACEBAR"
+label_settings = SubResource("LabelSettings_kuokf")
+
+[node name="Hard" type="Label" parent="."]
+layout_mode = 0
+offset_top = 240.0
+offset_right = 430.0
+offset_bottom = 300.0
+text = "HARD PRESS ALT"
+label_settings = SubResource("LabelSettings_ibr70")

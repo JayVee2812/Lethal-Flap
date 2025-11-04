@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://cksf03uhpo5p5"]
+
+[ext_resource type="Script" path="res://wave_trig.gd" id="1_5byae"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_uih5e"]
+
+[node name="WaveTrig" type="Area2D"]
+rotation = 1.5708
+collision_layer = 0
+collision_mask = 32
+script = ExtResource("1_5byae")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("WorldBoundaryShape2D_uih5e")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
